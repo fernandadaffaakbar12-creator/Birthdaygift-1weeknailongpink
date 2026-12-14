@@ -245,7 +245,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "270804";
+        const SECRET_PIN = "0506";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -351,7 +351,7 @@
 
         if (pinInput) {
             pinInput.addEventListener('input', function () {
-                if (pinInput.value.length === 6) {
+                if (pinInput.value.length === 4) {
                     // Delay sedikit agar digit terakhir terasa diketik
                     setTimeout(() => {
                         if (pinInput.value === SECRET_PIN) {
@@ -674,6 +674,26 @@ function initVideoMemories() {
 
     videos.forEach(video => {
         const muteBtn = document.querySelector(`.video-mute-btn[data-video-id="${video.id}"]`);
+        const frameContainer = video.closest('.video-frame-container');
+        const cardItem = video.closest('.video-card-item');
+
+        function applyVideoAspectRatio() {
+            if (!video.videoWidth || !video.videoHeight) return;
+            const ratio = video.videoWidth / video.videoHeight;
+            if (frameContainer) {
+                frameContainer.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+            }
+            if (cardItem) {
+                cardItem.classList.toggle('video-portrait', ratio < 1);
+                cardItem.classList.toggle('video-landscape', ratio >= 1);
+                cardItem.style.setProperty('--video-ratio', ratio.toFixed(4));
+            }
+        }
+
+        if (video.readyState >= 1) {
+            applyVideoAspectRatio();
+        }
+        video.addEventListener('loadedmetadata', applyVideoAspectRatio);
 
         function syncMuteButton() {
             if (!muteBtn) return;

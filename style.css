@@ -900,17 +900,21 @@ body {
     text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.6);
 }
 
-/* Posisi 3 Kartu Planet (120 derajat) dengan jarak berdekatan namun tetap lega */
+/* Posisi 4 Kartu Planet (90 derajat) dengan jarak berdekatan namun tetap lega */
 .item1 {
-    transform: rotateY(0deg) translateZ(140px);
+    transform: rotateY(0deg) translateZ(180px);
 }
 
 .item2 {
-    transform: rotateY(120deg) translateZ(140px);
+    transform: rotateY(90deg) translateZ(180px);
 }
 
 .item3 {
-    transform: rotateY(240deg) translateZ(140px);
+    transform: rotateY(180deg) translateZ(180px);
+}
+
+.item4 {
+    transform: rotateY(270deg) translateZ(180px);
 }
 
 /* =========================================
@@ -1218,9 +1222,10 @@ body {
 }
 
 .video-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
     width: 100%;
     max-width: 620px;
     margin: 0 auto;
@@ -1232,12 +1237,21 @@ body {
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 105, 180, 0.35);
     border-radius: 18px;
-    padding: 12px;
+    padding: 10px;
     box-shadow: 0 8px 30px rgba(255, 20, 147, 0.15);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
+    min-width: 0;
+}
+
+.video-card-item.video-portrait {
+    flex: var(--video-ratio, 0.5625) 1 0%;
+}
+
+.video-card-item.video-landscape {
+    flex: var(--video-ratio, 1.7931) 1 0%;
 }
 
 .video-card-item:hover {
@@ -1249,7 +1263,6 @@ body {
 .video-frame-container {
     position: relative;
     width: 100%;
-    aspect-ratio: 9 / 16;
     border-radius: 12px;
     overflow: hidden;
     background: #000;
@@ -1259,7 +1272,7 @@ body {
 .memory-video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
     border-radius: 12px;
 }
@@ -1634,17 +1647,21 @@ body {
         font-size: 0.95rem;
     }
 
-    /* Menyesuaikan jarak orbit 3 kartu di HP */
+    /* Menyesuaikan jarak orbit 4 kartu di HP */
     .item1 {
-        transform: rotateY(0deg) translateZ(110px);
+        transform: rotateY(0deg) translateZ(145px);
     }
 
     .item2 {
-        transform: rotateY(120deg) translateZ(110px);
+        transform: rotateY(90deg) translateZ(145px);
     }
 
     .item3 {
-        transform: rotateY(240deg) translateZ(110px);
+        transform: rotateY(180deg) translateZ(145px);
+    }
+
+    .item4 {
+        transform: rotateY(270deg) translateZ(145px);
     }
 
     #main-content {
@@ -1679,8 +1696,9 @@ body {
     }
 
     .video-cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
         max-width: 100%;
         margin: 0 auto;
     }
@@ -1689,6 +1707,16 @@ body {
         padding: 8px;
         border-radius: 14px;
         width: 100%;
+    }
+
+    .video-card-item.video-portrait {
+        flex: none;
+        max-width: 260px;
+    }
+
+    .video-card-item.video-landscape {
+        flex: none;
+        max-width: 100%;
     }
 
     .polaroid-wrapper {
